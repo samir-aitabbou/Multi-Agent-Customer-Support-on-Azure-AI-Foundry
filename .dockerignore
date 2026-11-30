@@ -1,0 +1,15 @@
+# Never send secrets, envs or VCS data to the image build
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.git/
+.github/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+evaluation/runs/
+docs/
+tests/
