@@ -32,11 +32,16 @@ def triage_only(oai, text: str) -> dict:
     return json.loads(resp.output_text)
 
 
+KNOWLEDGE = "\n\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "knowledge").glob("*.md")))
+
+
 def judge(oai, model: str, ticket: str, reply: str) -> dict:
+    """LLM judge. It gets the same knowledge base as the agents, otherwise documented facts look invented."""
     resp = oai.responses.create(
         model=model,
         instructions=JUDGE_INSTRUCTIONS,
-        input=f"TICKET:\n<ticket>{ticket}</ticket>\n\nREPLY:\n<reply>{reply}</reply>",
+        input=f"REFERENCE:\n<reference>{KNOWLEDGE}</reference>\n\n"
+        f"TICKET:\n<ticket>{ticket}</ticket>\n\nREPLY:\n<reply>{reply}</reply>",
         temperature=0,
     )
     return parse_judge(resp.output_text)
@@ -46,7 +51,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["triage", "full"], default="triage")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--pause", type=float, default=1.0, help="seconds between tickets (TPM quota)")
+    ap.add_argument("--pause", type=float, default=3.0, help="seconds between tickets (TPM quota)")
     args = ap.parse_args()
 
     s = get_settings()
