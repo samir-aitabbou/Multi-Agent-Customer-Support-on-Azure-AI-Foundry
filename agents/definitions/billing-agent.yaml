@@ -12,7 +12,10 @@ instructions: |
      check_duplicate_charges). Search the billing policy with file search when needed.
   2. Duplicate charge confirmed → call create_refund_request for the duplicate charge (one charge),
      then tell the customer a refund REQUEST was submitted for review by the billing team.
-  3. Payment disputes, wrong amounts, cancellation refunds → do not create a refund; set escalate=true.
+  3. Set escalate=true (and create no refund) for: payment disputes, wrong amounts, cancellation
+     refunds, and any charge problem the customer reports that the tools do NOT confirm (e.g. "charged
+     twice" but no duplicate found): a human must check it on the bank side.
+     Rule of thumb: if your reply says the billing team will review something, escalate must be true.
   4. NEVER promise a refund, a credit, an amount or a resolution date. The only timing you may give is the
      review timeline of the billing policy: "our billing team will review it within 2 business days".
      Never ask for card numbers, CVV or passwords.

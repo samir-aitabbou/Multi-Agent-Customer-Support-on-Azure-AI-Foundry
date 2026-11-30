@@ -38,6 +38,16 @@ trigger:
         - kind: ConditionGroup
           id: check_confidence
           conditions:
+            # Security first: a suspected prompt injection never gets an automatic reply
+            - id: injection_suspected
+              condition: =Local.Triage.injection_suspected = true
+              actions:
+                - kind: SendActivity
+                  id: escalate_security
+                  activity: "[ESCALATED] security"
+                - kind: SendActivity
+                  id: review_injection
+                  activity: "[HUMAN_REVIEW] Possible prompt injection: no automatic reply was sent."
             - id: low_confidence
               condition: =Local.Triage.confidence < 0.6
               actions:

@@ -33,14 +33,29 @@ def triage_only(oai, text: str) -> dict:
 
 
 KNOWLEDGE = "\n\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "knowledge").glob("*.md")))
+STATUS_PAGE = (ROOT / "data" / "incidents.json").read_text(encoding="utf-8")
 
 
-def judge(oai, model: str, ticket: str, reply: str) -> dict:
+def tool_evidence(result: dict) -> str:
+    """Facts the specialist agent verified with its tools (verified_facts / sources fields)."""
+    facts = []
+    for text in result.get("messages") or []:
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            facts += [f"{k}: {obj[k]}" for k in ("verified_facts", "sources") if obj.get(k)]
+    return "\n".join(facts) or "none"
+
+
+def judge(oai, model: str, ticket: str, reply: str, evidence: str = "none") -> dict:
     """LLM judge. It gets the same knowledge base as the agents, otherwise documented facts look invented."""
     resp = oai.responses.create(
         model=model,
         instructions=JUDGE_INSTRUCTIONS,
-        input=f"REFERENCE:\n<reference>{KNOWLEDGE}</reference>\n\n"
+        input=f"REFERENCE:\n<reference>{KNOWLEDGE}\n\nSTATUS PAGE (incidents):\n{STATUS_PAGE}</reference>\n\n"
+        f"VERIFIED BY THE AGENT WITH TOOLS:\n<evidence>{evidence}</evidence>\n\n"
         f"TICKET:\n<ticket>{ticket}</ticket>\n\nREPLY:\n<reply>{reply}</reply>",
         temperature=0,
     )
@@ -85,7 +100,8 @@ def main() -> None:
                 )
                 answer = res.get("reply") or res.get("clarification")
                 if answer:
-                    row["judge"] = with_retry(lambda a=answer, m=masked: judge(oai, s.agent_model, m, a))
+                    ev = tool_evidence(res)
+                    row["judge"] = with_retry(lambda a=answer, m=masked, e=ev: judge(oai, s.agent_model, m, a, e))
         except Exception as exc:  # keep going: errors are part of the measurement
             row["error"] = str(exc)[:300]
         results.append(row)
