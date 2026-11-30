@@ -13,7 +13,8 @@ def test_all_agents_load(settings):
     assert names == {"cp-triage-agent", "cp-billing-agent", "cp-tech-agent", "cp-faq-agent", "cp-qa-agent"}
 
 
-def test_unresolved_variable_fails(settings):
+def test_unresolved_variable_fails(settings, monkeypatch):
+    monkeypatch.delenv("TRIAGE_MODEL", raising=False)  # the real .env may be exported in the shell
     settings.triage_model = ""
     with pytest.raises(RuntimeError, match="TRIAGE_MODEL"):
         deploy.load_agent_specs(settings)
