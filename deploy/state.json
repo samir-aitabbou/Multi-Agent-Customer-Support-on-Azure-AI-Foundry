@@ -1,8 +1,8 @@
 {
   "agents": {
-    "cp-billing-agent": "1",
+    "cp-billing-agent": "2",
     "cp-faq-agent": "1",
-    "cp-qa-agent": "1",
+    "cp-qa-agent": "2",
     "cp-tech-agent": "1",
     "cp-triage-agent": "1"
   },

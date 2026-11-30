@@ -1,5 +1,5 @@
 .PHONY: help install install-all test lint validate check openapi tools-local deploy-tools deploy-knowledge \
-        deploy-agents deploy-workflow deploy smoke api a2a report eval eval-full docker-api
+        deploy-agents deploy-workflow deploy smoke debug-workflow api a2a report eval eval-full docker-api
 
 PY ?= python
 
@@ -30,7 +30,7 @@ openapi:         ## Export the OpenAPI spec given to Billing-Agent
 tools-local:     ## Run the tools service locally on :8090
 	PYTHONPATH=tools $(PY) -m uvicorn support_tools.app:app --port 8090 --reload
 
-deploy-tools:    ## Deploy the tools service to Azure Container Apps
+deploy-tools:    ## Deploy the tools service to Azure App Service
 	bash scripts/deploy_tools.sh
 
 deploy-knowledge: ## Upload knowledge/ to a vector store
@@ -46,6 +46,9 @@ deploy: deploy-knowledge deploy-agents deploy-workflow ## Knowledge + agents + w
 
 smoke:           ## Run 3 tickets through the deployed workflow
 	$(PY) scripts/cli.py smoke
+
+debug-workflow:  ## Diagnose 'Invalid workflow definition' (throwaway workflow, auto-deleted)
+	$(PY) scripts/debug_workflow.py
 
 api:             ## Run the support API locally on :8080
 	$(PY) -m uvicorn contosopay.api.main:app --port 8080 --reload
