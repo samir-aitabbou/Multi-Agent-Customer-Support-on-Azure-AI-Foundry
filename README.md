@@ -72,7 +72,7 @@ Full deployment (tools service → knowledge → agents → workflow → smoke t
 
 | Area | Tested offline (CI) | Needs your Azure environment |
 |---|---|---|
-| Tools service, MCP, OpenAPI spec | ✅ | deployment to Container Apps |
+| Tools service, MCP, OpenAPI spec | ✅ | deployed on App Service |
 | API, PII, dedup, retry, approvals | ✅ (fakes) | real workflow calls |
 | Agent definitions + workflow YAML | ✅ structure | deployment + `make smoke` |
 | Evaluation metrics | ✅ | `make eval`, `make eval-full` |

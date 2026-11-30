@@ -7,7 +7,7 @@
 | Support API (`contosopay.api`) | Container (Azure Container Apps / App Service) | Entry point: validation, PII masking, duplicate detection, workflow invocation, approvals |
 | Foundry workflow `contosopay-support-triage` | Foundry Agent Service | Orchestration: triage → routing → specialist → QA → reply |
 | 5 prompt agents | Foundry Agent Service | Triage, Billing, Tech, FAQ, QA |
-| Tools service (`support_tools`) | Container (Azure Container Apps) | Billing REST API (OpenAPI tool) + Incidents MCP server |
+| Tools service (`support_tools`) | Azure App Service (Linux, Python) | Billing REST API (OpenAPI tool) + Incidents MCP server |
 | Vector store | Foundry | Documentation for file search |
 | Support-insights agent | Container | Agent Framework agent exposed with A2A |
 

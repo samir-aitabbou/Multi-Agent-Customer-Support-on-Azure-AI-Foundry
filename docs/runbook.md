@@ -13,11 +13,14 @@ make tools-local      # http://localhost:8090/docs  (Billing API) — MCP on /mc
 make api              # http://localhost:8080/docs
 ```
 
-## 2. Deploy the tools service (Azure Container Apps)
+## 2. Deploy the tools service (Azure App Service, Linux Python)
 ```bash
 make deploy-tools     # prints the public URL → put it in TOOLS_BASE_URL
 make openapi          # regenerates tools/openapi.agent.json with the real URL (commit it)
 ```
+Code deployment built by App Service (Oryx): no container registry needed (ACR Tasks are blocked on
+trial subscriptions). MCP endpoint: `$TOOLS_BASE_URL/mcp` (no trailing slash). F1 sleeps after ~20 min idle:
+the first call after a pause can be slow — use `TOOLS_SKU=B1` for demos.
 
 ## 3. Create the two project connections (portal, once)
 Foundry → project → **Management center / Manage → Connected resources → New connection → Custom keys**:
@@ -68,9 +71,9 @@ make a2a              # http://localhost:10020/.well-known/agent-card.json
 
 ## Costs & cleanup
 All resources are tagged `project=contosopay`. Costs: model tokens (cents per run), vector store storage
-(first GB free), Container Apps (free grant), ACR Basic (~5 USD/month), optional AI Search (Serverless).
+(first GB free), App Service F1 (free) or B1 (~0.02 USD/h), optional AI Search (Serverless).
 ```bash
-az containerapp delete -n $TOOLS_APP_NAME -g $RESOURCE_GROUP --yes
-az acr list -g $RESOURCE_GROUP -o table   # delete the registry created by `az containerapp up`
+az webapp delete -n $TOOLS_WEBAPP_NAME -g $RESOURCE_GROUP
+az appservice plan delete -n contosopay-plan -g $RESOURCE_GROUP --yes
 ```
 Agents / workflow: delete them in the portal (Build → Agents / Workflows) when no longer needed.
