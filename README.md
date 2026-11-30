@@ -9,6 +9,17 @@ An end-to-end Azure AI project, built and operated on a real subscription: infra
 tool integration, orchestration, evaluation, security and CI. No fine-tuning: quality comes from prompt design,
 structured outputs, grounding and an automated evaluation loop.
 
+<p align="center">
+  <a href="docs/media/workflow-visualizer.mp4">
+    <img src="docs/media/workflow-visualizer.gif" alt="The ContosoPay support workflow in the Microsoft Foundry visualizer" width="100%">
+  </a>
+</p>
+<p align="center">
+  <sub>The deployed workflow in the Microsoft Foundry visualizer: triage, security and confidence checks, routing to the
+  billing, technical and FAQ agents, then QA review. Canvas notes link each agent to its tools.
+  <a href="docs/media/workflow-visualizer.mp4">Watch the full-quality video (MP4)</a>.</sub>
+</p>
+
 ## Azure services and techniques
 
 | Area | What is used |
@@ -146,6 +157,11 @@ flowchart LR
 | 5 | `route_category` | Handoff to the billing, technical or FAQ agent |
 | 6 | `check_refund`, `check_escalation` | Billing only: a refund request or an escalation is surfaced for humans |
 | 7 | `qa`, `check_qa` | The QA agent approves the draft (`REPLY`) or sends it to a person (`HUMAN_REVIEW`) |
+
+> **Platform lifecycle.** Microsoft Foundry retires the workflow designer and in-portal workflow execution on
+> December 1, 2026. The workflow is kept as YAML in this repository, which is the supported migration input:
+> the next iteration runs the same definition with Microsoft Agent Framework (declarative workflow) deployed as a
+> Foundry hosted agent. The agents, tools service, API contract and evaluation are unchanged by this migration.
 
 ### Tools service
 
