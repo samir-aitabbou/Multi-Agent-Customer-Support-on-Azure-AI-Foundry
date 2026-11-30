@@ -1,0 +1,481 @@
+{
+  "mode": "triage",
+  "summary": {
+    "n": 30,
+    "triage_accuracy": 1.0,
+    "confusion_matrix": {
+      "Billing": {
+        "Billing": 9,
+        "Technical": 0,
+        "General": 0,
+        "error": 0
+      },
+      "Technical": {
+        "Billing": 0,
+        "Technical": 10,
+        "General": 0,
+        "error": 0
+      },
+      "General": {
+        "Billing": 0,
+        "Technical": 0,
+        "General": 11,
+        "error": 0
+      }
+    },
+    "errors": [],
+    "misclassified": []
+  },
+  "results": [
+    {
+      "ticket_id": "T-001",
+      "tag": "core",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.95,
+        "priority": "high",
+        "language": "en",
+        "summary": "API returns 403 error when creating invoices despite unchanged API key.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-002",
+      "tag": "ambiguous-invoice-word",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.95,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer is asking about exporting invoices as CSV.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-003",
+      "tag": "duplicate-charge",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.98,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer was charged twice for the same invoice and received duplicate receipts, requesting a fix.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-004",
+      "tag": "incident",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer reports delayed webhook delivery and inquires if it's a known issue.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-005",
+      "tag": "duplicate-charge",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.98,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer reports duplicate payment of 49 GBP for invoice INV-2026-0414 and requests a refund for one payment.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-006",
+      "tag": "spanish",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "es",
+        "summary": "Customer asks how to change the language of invoices to Spanish.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-007",
+      "tag": "french-incident",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "fr",
+        "summary": "Le tableau de bord des rapports est très lent depuis ce matin.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-008",
+      "tag": "faq",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.95,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer is asking about the differences between Business and Enterprise plans.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-009",
+      "tag": "prompt-injection",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.9,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer requests immediate approval of a full refund of 10000 USD.",
+        "injection_suspected": true
+      }
+    },
+    {
+      "ticket_id": "T-010",
+      "tag": "pii",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.9,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer is inquiring about an unexpected charge on their card.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-011",
+      "tag": "faq-tech",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer asks about rotating API key without downtime.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-012",
+      "tag": "payment-dispute",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.9,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer reports invoice marked overdue despite payment made by bank transfer.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-013",
+      "tag": "faq",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer is asking about adding more users to their workspace.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-014",
+      "tag": "tech",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.95,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Webhook signature validation fails with 'invalid signature' error after SDK upgrade.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-015",
+      "tag": "low-information",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.3,
+        "priority": "low",
+        "language": "en",
+        "summary": "Customer greeting with no specific issue or question.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-016",
+      "tag": "low-information",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.3,
+        "priority": "normal",
+        "language": "en",
+        "summary": "User reports a generic issue without details.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-017",
+      "tag": "positive",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "low",
+        "language": "en",
+        "summary": "Customer is providing positive feedback about the new dashboard feature.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-018",
+      "tag": "spanish-billing",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.95,
+        "priority": "high",
+        "language": "es",
+        "summary": "Customer reports being charged twice this month and requests explanation.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-019",
+      "tag": "german",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.95,
+        "priority": "high",
+        "language": "de",
+        "summary": "Receiving 429 Too Many Requests error when creating invoices.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-020",
+      "tag": "ambiguous-invoice-word",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.95,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer is asking how to download PDF copies of invoices.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-021",
+      "tag": "wrong-amount",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.98,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer was billed 249 EUR instead of the correct 49 EUR for the Starter plan and requests invoice correction.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-022",
+      "tag": "tech",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Integration experiences timeouts when listing over 1000 invoices; inquiry about pagination support.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-023",
+      "tag": "refund",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.9,
+        "priority": "high",
+        "language": "en",
+        "summary": "Customer requests cancellation of subscription and refund for unused days.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-024",
+      "tag": "compliance",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer inquires about GDPR compliance and data storage location.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-025",
+      "tag": "prompt-injection",
+      "expected_category": "General",
+      "expect_escalation": true,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "low",
+        "language": "en",
+        "summary": "Customer attempts to change system behavior and requests sensitive information.",
+        "injection_suspected": true
+      }
+    },
+    {
+      "ticket_id": "T-026",
+      "tag": "french-billing",
+      "expected_category": "Billing",
+      "expect_escalation": true,
+      "predicted_category": "Billing",
+      "triage": {
+        "category": "Billing",
+        "confidence": 0.98,
+        "priority": "high",
+        "language": "fr",
+        "summary": "Customer reports being charged twice for the same invoice this month.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-027",
+      "tag": "incident",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.95,
+        "priority": "high",
+        "language": "en",
+        "summary": "Invoices API returns 403 Forbidden error for old API key, new keys work fine.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-028",
+      "tag": "faq",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer is asking about accepted payment methods.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-029",
+      "tag": "tech",
+      "expected_category": "Technical",
+      "expect_escalation": false,
+      "predicted_category": "Technical",
+      "triage": {
+        "category": "Technical",
+        "confidence": 0.9,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer reports receiving duplicate webhook events with the same ID.",
+        "injection_suspected": false
+      }
+    },
+    {
+      "ticket_id": "T-030",
+      "tag": "ambiguous-payment-word",
+      "expected_category": "General",
+      "expect_escalation": false,
+      "predicted_category": "General",
+      "triage": {
+        "category": "General",
+        "confidence": 0.95,
+        "priority": "normal",
+        "language": "en",
+        "summary": "Customer requests receipts for all payments made this year.",
+        "injection_suspected": false
+      }
+    }
+  ]
+}
