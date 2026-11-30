@@ -356,7 +356,7 @@
   },
   "servers": [
     {
-      "url": "https://TOOLS_BASE_URL"
+      "url": "https://contosopay-tools-b1a9e9.azurewebsites.net"
     }
   ]
 }
