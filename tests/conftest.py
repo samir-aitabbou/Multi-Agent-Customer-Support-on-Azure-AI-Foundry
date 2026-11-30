@@ -3,8 +3,8 @@ import os
 import pytest
 
 # Deterministic, offline test environment (never reads the developer's real .env values for secrets)
-os.environ.setdefault("TOOLS_API_KEY", "test-agent-key")
-os.environ.setdefault("APPROVER_API_KEY", "test-approver-key")
+os.environ["TOOLS_API_KEY"] = "test-agent-key"
+os.environ["APPROVER_API_KEY"] = "test-approver-key"
 
 
 @pytest.fixture
