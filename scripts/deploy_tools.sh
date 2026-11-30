@@ -18,7 +18,7 @@ az extension add --name containerapp --upgrade --only-show-errors
 
 # 1. Registry (name must be globally unique, alphanumeric) — remembered in .env
 if [ -z "${ACR_NAME:-}" ]; then
-  ACR_NAME="contosopay$(tr -dc 'a-z0-9' </dev/urandom | head -c 6)"
+  ACR_NAME="contosopay$(python3 -c 'import secrets;print(secrets.token_hex(3))')"
   echo "ACR_NAME=$ACR_NAME" >> .env
 fi
 if ! az acr show -n "$ACR_NAME" -g "$RESOURCE_GROUP" -o none 2>/dev/null; then
