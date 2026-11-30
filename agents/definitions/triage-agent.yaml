@@ -1,5 +1,5 @@
 # Triage-Agent — classifies every ticket (structured output drives the workflow routing)
-name: triage-agent
+name: cp-triage-agent
 model: ${TRIAGE_MODEL}
 temperature: 0
 description: Classifies a ContosoPay support ticket into Billing, Technical or General.

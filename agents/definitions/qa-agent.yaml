@@ -1,5 +1,5 @@
 # QA-Agent — checker of the maker-checker pattern: validates every draft before it reaches the customer
-name: qa-agent
+name: cp-qa-agent
 model: ${AGENT_MODEL}
 temperature: 0
 description: Reviews draft replies against ContosoPay quality and safety rules.

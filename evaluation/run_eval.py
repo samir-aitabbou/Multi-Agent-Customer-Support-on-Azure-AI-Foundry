@@ -1,6 +1,6 @@
 """Run the evaluation against Foundry and store the results (versioned in evaluation/runs/).
 
-python evaluation/run_eval.py --mode triage          # triage-agent only (cheap, fast)
+python evaluation/run_eval.py --mode triage          # cp-triage-agent only (cheap, fast)
 python evaluation/run_eval.py --mode full            # whole workflow + LLM judge on replies
 python evaluation/run_eval.py --mode triage --limit 5
 """
@@ -27,7 +27,7 @@ from contosopay.workflow_client import WorkflowRunner, format_ticket  # noqa: E4
 def triage_only(oai, text: str) -> dict:
     resp = oai.responses.create(
         input=f"<ticket>{text}</ticket>",
-        extra_body={"agent_reference": {"name": "triage-agent", "type": "agent_reference"}},
+        extra_body={"agent_reference": {"name": "cp-triage-agent", "type": "agent_reference"}},
     )
     return json.loads(resp.output_text)
 

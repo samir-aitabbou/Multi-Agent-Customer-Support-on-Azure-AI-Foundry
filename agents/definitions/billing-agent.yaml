@@ -1,6 +1,6 @@
 # Billing-Agent — verifies facts with the Billing API (OpenAPI tool) and drafts a reply.
 # It can only CREATE refund requests (pending_approval). Approval is human (API /approvals).
-name: billing-agent
+name: cp-billing-agent
 model: ${AGENT_MODEL}
 temperature: 0.2
 description: Handles ContosoPay billing tickets using the Billing API and the billing policy.

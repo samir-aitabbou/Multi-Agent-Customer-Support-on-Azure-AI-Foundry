@@ -10,7 +10,7 @@ STATE = {"vector_store_id": "vs_test"}
 
 def test_all_agents_load(settings):
     names = {s.name for s in deploy.load_agent_specs(settings)}
-    assert names == {"triage-agent", "billing-agent", "tech-agent", "faq-agent", "qa-agent"}
+    assert names == {"cp-triage-agent", "cp-billing-agent", "cp-tech-agent", "cp-faq-agent", "cp-qa-agent"}
 
 
 def test_unresolved_variable_fails(settings):
@@ -31,7 +31,7 @@ def test_build_definitions_offline(settings):
     from azure.ai.projects import models as m
 
     specs = {s.name: s for s in deploy.load_agent_specs(settings)}
-    billing = deploy.build_definition(specs["billing-agent"], settings, STATE)
+    billing = deploy.build_definition(specs["cp-billing-agent"], settings, STATE)
     kinds = [type(t).__name__ for t in billing.tools]
     assert kinds == ["OpenApiTool", "FileSearchTool"]
     openapi = billing.tools[0].openapi
@@ -39,7 +39,7 @@ def test_build_definitions_offline(settings):
     assert openapi.spec["servers"] == [{"url": "https://tools.example.io"}]
     assert isinstance(billing.text.format, m.TextResponseFormatJsonSchema) and billing.text.format.strict
 
-    tech = deploy.build_definition(specs["tech-agent"], settings, STATE)
+    tech = deploy.build_definition(specs["cp-tech-agent"], settings, STATE)
     mcp = tech.tools[0]
     assert type(mcp).__name__ == "MCPTool" and mcp.server_url == "https://tools.example.io/mcp"
     assert mcp.project_connection_id == "incidents-conn"
@@ -49,13 +49,13 @@ def test_build_definitions_offline(settings):
 
 def test_foundry_iq_added_when_configured(settings):
     settings.foundry_iq_mcp_url = "https://search.example.net/knowledgebases/kb/mcp?api-version=2026-08-01-preview"
-    spec = next(s for s in deploy.load_agent_specs(settings) if s.name == "tech-agent")
+    spec = next(s for s in deploy.load_agent_specs(settings) if s.name == "cp-tech-agent")
     tools = deploy.build_tools(spec, settings, STATE)
     assert tools[-1].server_label == "contosopay_kb"
 
 
 def test_file_search_needs_vector_store(settings):
-    spec = next(s for s in deploy.load_agent_specs(settings) if s.name == "faq-agent")
+    spec = next(s for s in deploy.load_agent_specs(settings) if s.name == "cp-faq-agent")
     with pytest.raises(RuntimeError, match="deploy-knowledge"):
         deploy.build_tools(spec, settings, {})
 
@@ -77,7 +77,7 @@ def test_workflow_rejects_unvalidated_kind_and_unknown_agent(settings):
     with pytest.raises(ValueError, match="not validated"):
         deploy.validate_workflow(yaml.safe_dump(bad), names)
     with pytest.raises(ValueError, match="unknown agent"):
-        deploy.validate_workflow(deploy.WORKFLOW_FILE.read_text(), names - {"qa-agent"})
+        deploy.validate_workflow(deploy.WORKFLOW_FILE.read_text(), names - {"cp-qa-agent"})
 
 
 def test_workflow_markers_match_parser():
@@ -111,7 +111,7 @@ def test_deploy_agents_and_workflow_write_state(settings, tmp_path, monkeypatch)
     monkeypatch.setattr(deploy, "save_state", lambda state, path=state_file: saved.update(state))
     project = SimpleNamespace(agents=FakeAgents())
     versions = deploy.deploy_agents(project, settings)
-    assert set(versions) == {"triage-agent", "billing-agent", "tech-agent", "faq-agent", "qa-agent"}
+    assert set(versions) == {"cp-triage-agent", "cp-billing-agent", "cp-tech-agent", "cp-faq-agent", "cp-qa-agent"}
     deploy.deploy_workflow(project, settings)
     name, definition = project.agents.created[-1]
     assert name == "contosopay-support-triage" and isinstance(definition, m.WorkflowAgentDefinition)

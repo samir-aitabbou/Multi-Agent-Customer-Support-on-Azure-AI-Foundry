@@ -1,5 +1,5 @@
 # FAQ-Agent — General questions, strictly grounded on the FAQ (file search)
-name: faq-agent
+name: cp-faq-agent
 model: ${AGENT_MODEL}
 temperature: 0.2
 description: Answers general ContosoPay questions from the FAQ.

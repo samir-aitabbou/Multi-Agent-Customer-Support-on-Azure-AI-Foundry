@@ -3,7 +3,7 @@
 python scripts/cli.py check            # verify .env + Azure login + Foundry access
 python scripts/cli.py openapi          # write tools/openapi.agent.json (spec given to Billing-Agent)
 python scripts/cli.py deploy-knowledge # upload knowledge/*.md to a vector store
-python scripts/cli.py deploy-agents [--only triage-agent ...]
+python scripts/cli.py deploy-agents [--only cp-triage-agent ...]
 python scripts/cli.py deploy-workflow
 python scripts/cli.py smoke            # run 3 tickets through the deployed workflow
 python scripts/cli.py validate         # offline: validate agents + workflow YAML
@@ -24,6 +24,7 @@ from contosopay import deploy  # noqa: E402
 from contosopay.config import get_settings  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+logging.getLogger("azure").setLevel(logging.WARNING)  # silence Azure SDK HTTP logs
 
 
 def cmd_validate(_args) -> None:

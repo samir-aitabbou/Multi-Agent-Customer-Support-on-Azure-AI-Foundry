@@ -25,7 +25,7 @@ trigger:
         - kind: InvokeAzureAgent
           id: triage
           agent:
-            name: triage-agent
+            name: cp-triage-agent
           conversationId: =System.ConversationId
           input:
             messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
@@ -55,7 +55,7 @@ trigger:
                     - kind: InvokeAzureAgent
                       id: billing
                       agent:
-                        name: billing-agent
+                        name: cp-billing-agent
                       conversationId: =System.ConversationId
                       input:
                         messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
@@ -92,7 +92,7 @@ trigger:
                     - kind: InvokeAzureAgent
                       id: tech
                       agent:
-                        name: tech-agent
+                        name: cp-tech-agent
                       conversationId: =System.ConversationId
                       input:
                         messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
@@ -108,7 +108,7 @@ trigger:
                 - kind: InvokeAzureAgent
                   id: faq
                   agent:
-                    name: faq-agent
+                    name: cp-faq-agent
                   conversationId: =System.ConversationId
                   input:
                     messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
@@ -125,7 +125,7 @@ trigger:
             - kind: InvokeAzureAgent
               id: qa
               agent:
-                name: qa-agent
+                name: cp-qa-agent
               conversationId: =System.ConversationId
               input:
                 messages: =Concatenate("TICKET:\n<ticket>", Local.CurrentTicket, "</ticket>\n\nDRAFT REPLY:\n<draft>", Local.Draft, "</draft>")

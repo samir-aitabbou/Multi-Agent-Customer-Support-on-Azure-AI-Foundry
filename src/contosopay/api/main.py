@@ -196,6 +196,7 @@ def create_app(
 def _build_default_app() -> FastAPI:
     settings = get_settings()
     logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    logging.getLogger("azure").setLevel(logging.WARNING)  # silence Azure SDK HTTP logs
     if settings.applicationinsights_connection_string:
         try:
             from azure.monitor.opentelemetry import configure_azure_monitor

@@ -1,5 +1,5 @@
 # Tech-Agent — grounded on the API guide (file search / optional Foundry IQ) + live incidents (MCP)
-name: tech-agent
+name: cp-tech-agent
 model: ${AGENT_MODEL}
 temperature: 0.2
 description: Handles ContosoPay technical tickets (API, webhooks, performance, incidents).
