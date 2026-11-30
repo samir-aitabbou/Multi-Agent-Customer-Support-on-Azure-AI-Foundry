@@ -4,7 +4,7 @@
 
 ## Context
 Agents and workflows created by clicking in the portal cannot be reviewed, versioned or recreated.
-During the AI-103 labs, workflow nodes created on the canvas sometimes ended up detached
+During prototyping, workflow nodes created on the canvas sometimes ended up detached
 (absent from the YAML), and the YAML schema is in preview.
 
 ## Decision

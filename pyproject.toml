@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "contosopay-support"
 version = "0.1.0"
-description = "ContosoPay Support Platform — multi-agent customer support on Microsoft Foundry (AI-103 capstone)."
+description = "ContosoPay Support Platform — multi-agent customer support on Microsoft Foundry."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }

@@ -1,12 +1,12 @@
-# AI-103 concepts → where they live in the project
+# Azure AI capabilities → where they live in the project
 
-| AI-103 area | Concept | Where | Notes |
+| Area | Capability | Where | Notes |
 |---|---|---|---|
-| Plan & manage | Foundry resource, project, deployments, quotas (TPM) | `.env`, `docs/runbook.md` | 429 handled by `foundry.with_retry` (backoff + Retry-After) |
+| Platform & governance | Foundry resource, project, deployments, quotas (TPM) | `.env`, `docs/runbook.md` | 429 handled by `foundry.with_retry` (backoff + Retry-After) |
 | | Guardrails (content filters, Prompt Shields, PII, blocklists) | `docs/security.md`, `GUARDRAIL_NAME` → `rai_config` on every agent | Local PII masking + injection heuristic as defense in depth (`pii.py`) |
 | | Responsible AI (Map → Measure → Mitigate → Manage) | `docs/harms-register.md`, `evaluation/` | Measured with labelled dataset + LLM judge |
 | | Evaluation | `evaluation/run_eval.py`, `contosopay/evaluation.py` | Triage accuracy, confusion matrix, escalation recall, judge rates |
-| Generative AI apps | Responses API (stateful conversations, streaming) | `workflow_client.py`, `/v1/tickets/stream` | Workflow invoked with `agent_reference` |
+| Generative AI | Responses API (stateful conversations, streaming) | `workflow_client.py`, `/v1/tickets/stream` | Workflow invoked with `agent_reference` |
 | | Prompt engineering (persona, rules, few-shot, delimiters) | `agents/definitions/*.yaml` | `<ticket>` delimiters, few-shot in triage |
 | | Structured outputs (strict JSON schema) | triage, billing, tech, faq, qa agents | Drives Power Fx routing |
 | | RAG (manual: embeddings + cosine) | `dedup.py` | Duplicate-ticket detection |
@@ -24,5 +24,5 @@
 | | Orchestration: concurrent | `reporting/weekly.py` (3 analysts in parallel) | Agent Framework `ConcurrentBuilder` |
 | | Agent Framework (tools, sessions) | `reporting/` | |
 | | A2A (Agent Card, skills, executor, server) | `reporting/a2a_server.py` | `/.well-known/agent-card.json` |
-| | Web IQ, Microsoft 365 / Teams publishing | — | Not available on a trial subscription; the stable agent endpoint + API play that role |
-| Language (in progress) | Language detection, PII, translation, speech | triage `language` field; next iterations | Azure Language PII can replace the regex layer |
+| | Web IQ, Microsoft 365 / Teams publishing | — | Not used: the REST API is the integration point for channels |
+| Roadmap | Language detection, PII, translation, speech | triage `language` field; next iterations | Azure Language PII can replace the regex layer |

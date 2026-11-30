@@ -5,9 +5,22 @@ agent grounded on documentation and live business tools, checked by a QA agent, 
 **human approval**. The whole orchestration is a Foundry **workflow**, visible and testable in the portal
 visualizer, and exposed to applications through a reusable **REST API**.
 
-Capstone project for the **AI-103 — Azure AI Apps and Agents Developer** certification: it combines prompt
-agents with structured outputs, tools (OpenAPI, MCP, file search, web search), workflows, multi-agent
-patterns, Agent Framework, A2A, evaluation and Responsible AI controls. No fine-tuning is used.
+An end-to-end Azure AI project, built and operated on a real subscription: infrastructure, agents as code,
+tool integration, orchestration, evaluation, security and CI. No fine-tuning: quality comes from prompt design,
+structured outputs, grounding and an automated evaluation loop.
+
+## Azure services and techniques
+
+| Area | What is used |
+|---|---|
+| Microsoft Foundry | Project, model deployments and throughput (TPM) management, prompt agents with versions, workflows, project connections, guardrails |
+| Models | `gpt-4.1-mini` (agents, LLM judge), `text-embedding-3-small` (duplicate-ticket detection) |
+| Agents | Strict JSON-schema outputs, file search (vector store), web search, OpenAPI tool, MCP tool, optional Foundry IQ knowledge base |
+| Orchestration | Foundry workflow (Power Fx, loops, conditions): routing, handoff, maker-checker; concurrent orchestration with Microsoft Agent Framework; Agent-to-Agent (A2A) protocol |
+| Hosting | Azure App Service (tools service), container image for the API |
+| Security | Microsoft Entra ID (`DefaultAzureCredential`), secrets in project connections, separate approver key, PII masking, prompt-injection defenses |
+| Quality | Labelled dataset, triage accuracy and confusion matrix, LLM-as-a-judge (grounded, no promise, safe), versioned evaluation runs |
+| Engineering | Python 3.12, FastAPI, FastMCP, pytest (offline, with fakes), Ruff, GitHub Actions CI, Makefile, ADRs |
 
 ---
 
@@ -433,5 +446,5 @@ they are no longer needed.
 | [`docs/runbook.md`](docs/runbook.md) | Operations checklist |
 | [`docs/security.md`](docs/security.md) | Secrets, guardrail settings, network |
 | [`docs/harms-register.md`](docs/harms-register.md) | Responsible AI: map, measure, mitigate, manage |
-| [`docs/concepts-ai103.md`](docs/concepts-ai103.md) | Where each AI-103 skill is applied in the code |
+| [`docs/azure-capabilities.md`](docs/azure-capabilities.md) | Each Azure AI capability and where it is implemented |
 | [`docs/adr/`](docs/adr/) | Architecture decision records |
