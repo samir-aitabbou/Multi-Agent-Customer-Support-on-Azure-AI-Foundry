@@ -14,7 +14,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+_PACKAGED_DATA = Path(__file__).resolve().parent / "data"  # bundled copy (App Service deployment)
+DEFAULT_DATA_DIR = _PACKAGED_DATA if _PACKAGED_DATA.exists() else Path(__file__).resolve().parents[2] / "data"
 
 
 def _load(data_dir: Path, name: str) -> list[dict]:
