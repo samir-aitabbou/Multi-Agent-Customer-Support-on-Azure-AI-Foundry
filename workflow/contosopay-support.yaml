@@ -1,0 +1,152 @@
+# ContosoPay support workflow — SOURCE OF TRUTH (deployed by `make deploy-workflow`).
+# Visible and testable in the Foundry portal (Build → Workflows → Visualizer / Preview).
+# Only node kinds validated in Foundry are used (see SUPPORTED_KINDS in src/contosopay/deploy.py).
+#
+# Status markers emitted with SendActivity (parsed by the API, see src/contosopay/workflow_client.py):
+#   [CLARIFICATION_NEEDED] [APPROVAL_REQUIRED] <refund_id> [ESCALATED] [HUMAN_REVIEW] [REPLY]
+kind: workflow
+trigger:
+  kind: OnConversationStart
+  id: trigger_wf
+  actions:
+    # The API sends one ticket per run; the list keeps the For-each structure (batch-ready).
+    - kind: SetVariable
+      id: set_tickets
+      variable: Local.Tickets
+      value: =[System.LastMessage.Text]
+
+    - kind: Foreach
+      id: loop_tickets
+      items: =Local.Tickets
+      value: Local.CurrentTicket
+      index: Local.TicketIndex
+      actions:
+        # 1 ── Triage (structured output: category / confidence / priority / language …)
+        - kind: InvokeAzureAgent
+          id: triage
+          agent:
+            name: triage-agent
+          conversationId: =System.ConversationId
+          input:
+            messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
+          output:
+            autoSend: true
+            messages: Local.TriageText
+            responseObject: Local.Triage
+
+        # 2 ── Low confidence → ask the customer for details (human-in-the-loop on the customer side)
+        - kind: ConditionGroup
+          id: check_confidence
+          conditions:
+            - id: low_confidence
+              condition: =Local.Triage.confidence < 0.6
+              actions:
+                - kind: SendActivity
+                  id: ask_clarification
+                  activity: "[CLARIFICATION_NEEDED] Could you give us more details (what you were doing, the exact error message, the invoice or customer id)?"
+          elseActions:
+            # 3 ── Route by category (handoff pattern)
+            - kind: ConditionGroup
+              id: route_category
+              conditions:
+                - id: is_billing
+                  condition: =Local.Triage.category = "Billing"
+                  actions:
+                    - kind: InvokeAzureAgent
+                      id: billing
+                      agent:
+                        name: billing-agent
+                      conversationId: =System.ConversationId
+                      input:
+                        messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
+                      output:
+                        autoSend: false
+                        messages: Local.BillingText
+                        responseObject: Local.Billing
+                    - kind: SetVariable
+                      id: set_draft_billing
+                      variable: Local.Draft
+                      value: =Local.Billing.reply
+                    # Refund requested by the agent → human approval (API /approvals)
+                    - kind: ConditionGroup
+                      id: check_refund
+                      conditions:
+                        - id: has_refund
+                          condition: =Local.Billing.refund_request_id <> ""
+                          actions:
+                            - kind: SendActivity
+                              id: approval_required
+                              activity: "[APPROVAL_REQUIRED] {Local.Billing.refund_request_id}"
+                    - kind: ConditionGroup
+                      id: check_escalation
+                      conditions:
+                        - id: needs_escalation
+                          condition: =Local.Billing.escalate = true
+                          actions:
+                            - kind: SendActivity
+                              id: escalated
+                              activity: "[ESCALATED] billing team"
+                - id: is_technical
+                  condition: =Local.Triage.category = "Technical"
+                  actions:
+                    - kind: InvokeAzureAgent
+                      id: tech
+                      agent:
+                        name: tech-agent
+                      conversationId: =System.ConversationId
+                      input:
+                        messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
+                      output:
+                        autoSend: false
+                        messages: Local.TechText
+                        responseObject: Local.Tech
+                    - kind: SetVariable
+                      id: set_draft_tech
+                      variable: Local.Draft
+                      value: =Local.Tech.reply
+              elseActions:
+                - kind: InvokeAzureAgent
+                  id: faq
+                  agent:
+                    name: faq-agent
+                  conversationId: =System.ConversationId
+                  input:
+                    messages: =Concatenate("<ticket>", Local.CurrentTicket, "</ticket>")
+                  output:
+                    autoSend: false
+                    messages: Local.FaqText
+                    responseObject: Local.Faq
+                - kind: SetVariable
+                  id: set_draft_faq
+                  variable: Local.Draft
+                  value: =Local.Faq.reply
+
+            # 4 ── Maker-checker: QA validates every draft before it reaches the customer
+            - kind: InvokeAzureAgent
+              id: qa
+              agent:
+                name: qa-agent
+              conversationId: =System.ConversationId
+              input:
+                messages: =Concatenate("TICKET:\n<ticket>", Local.CurrentTicket, "</ticket>\n\nDRAFT REPLY:\n<draft>", Local.Draft, "</draft>")
+              output:
+                autoSend: true
+                messages: Local.QAText
+                responseObject: Local.QA
+
+            - kind: ConditionGroup
+              id: check_qa
+              conditions:
+                - id: qa_approved
+                  condition: =Local.QA.approved = true
+                  actions:
+                    - kind: SendActivity
+                      id: send_reply
+                      activity: "[REPLY] {Local.Draft}"
+              elseActions:
+                - kind: SendActivity
+                  id: human_review
+                  activity: "[HUMAN_REVIEW] {Local.QA.issues}"
+id: ""
+name: contosopay-support-triage
+description: ContosoPay multi-agent support triage (triage → billing/tech/faq → QA → reply)

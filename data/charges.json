@@ -1,0 +1,44 @@
+[
+  {
+    "charge_id": "CH-9001",
+    "customer_id": "C-1001",
+    "invoice_id": "INV-2026-0410",
+    "amount": 249.0,
+    "date": "2026-11-02"
+  },
+  {
+    "charge_id": "CH-9002",
+    "customer_id": "C-1002",
+    "invoice_id": "INV-2026-0411",
+    "amount": 49.0,
+    "date": "2026-11-21"
+  },
+  {
+    "charge_id": "CH-9003",
+    "customer_id": "C-1002",
+    "invoice_id": "INV-2026-0411",
+    "amount": 49.0,
+    "date": "2026-11-21"
+  },
+  {
+    "charge_id": "CH-9004",
+    "customer_id": "C-1003",
+    "invoice_id": "INV-2026-0412",
+    "amount": 1290.0,
+    "date": "2026-11-03"
+  },
+  {
+    "charge_id": "CH-9005",
+    "customer_id": "C-1005",
+    "invoice_id": "INV-2026-0414",
+    "amount": 49.0,
+    "date": "2026-11-05"
+  },
+  {
+    "charge_id": "CH-9006",
+    "customer_id": "C-1005",
+    "invoice_id": "INV-2026-0414",
+    "amount": 49.0,
+    "date": "2026-11-06"
+  }
+]

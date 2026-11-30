@@ -1,0 +1,44 @@
+[
+  {
+    "customer_id": "C-1001",
+    "company": "Fabrikam Ltd",
+    "plan": "Business",
+    "country": "FR",
+    "language": "fr"
+  },
+  {
+    "customer_id": "C-1002",
+    "company": "Northwind Traders",
+    "plan": "Starter",
+    "country": "US",
+    "language": "en"
+  },
+  {
+    "customer_id": "C-1003",
+    "company": "Tailspin Toys",
+    "plan": "Enterprise",
+    "country": "US",
+    "language": "en"
+  },
+  {
+    "customer_id": "C-1004",
+    "company": "Litware SA",
+    "plan": "Business",
+    "country": "ES",
+    "language": "es"
+  },
+  {
+    "customer_id": "C-1005",
+    "company": "Adventure Works",
+    "plan": "Starter",
+    "country": "GB",
+    "language": "en"
+  },
+  {
+    "customer_id": "C-1006",
+    "company": "Wingtip Toys",
+    "plan": "Enterprise",
+    "country": "DE",
+    "language": "de"
+  }
+]

@@ -1,0 +1,362 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ContosoPay Billing API",
+    "description": "Billing tools for ContosoPay support agents. Never promise refunds: create requests only.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/billing/invoices/{invoice_id}": {
+      "get": {
+        "summary": "Get one invoice (amount, currency, status) by invoice id.",
+        "operationId": "get_invoice",
+        "parameters": [
+          {
+            "name": "invoice_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Invoice Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invoice"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/billing/customers/{customer_id}/charges": {
+      "get": {
+        "summary": "List all card charges of a customer.",
+        "operationId": "list_charges",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Charge"
+                  },
+                  "title": "Response List Charges"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/billing/customers/{customer_id}/duplicate-charges": {
+      "get": {
+        "summary": "Detect duplicate charges (same invoice, same amount) for a customer.",
+        "operationId": "check_duplicate_charges",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateReport"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/billing/refund-requests": {
+      "post": {
+        "summary": "Create a refund REQUEST (status pending_approval). A human must approve it.",
+        "operationId": "create_refund_request",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundRequestIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refund"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Charge": {
+        "properties": {
+          "charge_id": {
+            "type": "string",
+            "title": "Charge Id"
+          },
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id"
+          },
+          "invoice_id": {
+            "type": "string",
+            "title": "Invoice Id"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "charge_id",
+          "customer_id",
+          "invoice_id",
+          "amount",
+          "date"
+        ],
+        "title": "Charge"
+      },
+      "DuplicateGroup": {
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "title": "Invoice Id"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "charge_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Charge Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invoice_id",
+          "amount",
+          "charge_ids"
+        ],
+        "title": "DuplicateGroup"
+      },
+      "DuplicateReport": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id"
+          },
+          "duplicates_found": {
+            "type": "boolean",
+            "title": "Duplicates Found"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroup"
+            },
+            "type": "array",
+            "title": "Groups"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "duplicates_found",
+          "groups"
+        ],
+        "title": "DuplicateReport"
+      },
+      "Invoice": {
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "title": "Invoice Id"
+          },
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issued": {
+            "type": "string",
+            "title": "Issued"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invoice_id",
+          "customer_id",
+          "amount",
+          "currency",
+          "status",
+          "issued"
+        ],
+        "title": "Invoice"
+      },
+      "Refund": {
+        "properties": {
+          "refund_id": {
+            "type": "string",
+            "title": "Refund Id"
+          },
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id"
+          },
+          "charge_id": {
+            "type": "string",
+            "title": "Charge Id"
+          },
+          "invoice_id": {
+            "type": "string",
+            "title": "Invoice Id"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refund_id",
+          "customer_id",
+          "charge_id",
+          "invoice_id",
+          "amount",
+          "reason",
+          "status",
+          "created_at"
+        ],
+        "title": "Refund"
+      },
+      "RefundRequestIn": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id",
+            "description": "Customer id, e.g. C-1002"
+          },
+          "charge_id": {
+            "type": "string",
+            "title": "Charge Id",
+            "description": "Id of the duplicate charge to refund, e.g. CH-9003"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Short reason, e.g. 'duplicate charge for INV-2026-0411'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "charge_id",
+          "reason"
+        ],
+        "title": "RefundRequestIn"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "name": "x-api-key",
+        "in": "header"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://TOOLS_BASE_URL"
+    }
+  ]
+}

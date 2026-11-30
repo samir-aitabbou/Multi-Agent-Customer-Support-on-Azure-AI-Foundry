@@ -1,0 +1,28 @@
+# Secrets — the real .env stays local; .env.example is the committed reference
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Runtime outputs (deployment state and eval runs are committed on purpose, see below)
+*.log
+.approvals.json
+evaluation/runs/*.tmp
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

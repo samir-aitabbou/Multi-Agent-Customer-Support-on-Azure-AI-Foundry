@@ -1,0 +1,50 @@
+[
+  {
+    "invoice_id": "INV-2026-0410",
+    "customer_id": "C-1001",
+    "amount": 249.0,
+    "currency": "EUR",
+    "status": "paid",
+    "issued": "2026-11-01"
+  },
+  {
+    "invoice_id": "INV-2026-0411",
+    "customer_id": "C-1002",
+    "amount": 49.0,
+    "currency": "USD",
+    "status": "paid",
+    "issued": "2026-11-01"
+  },
+  {
+    "invoice_id": "INV-2026-0412",
+    "customer_id": "C-1003",
+    "amount": 1290.0,
+    "currency": "USD",
+    "status": "paid",
+    "issued": "2026-11-01"
+  },
+  {
+    "invoice_id": "INV-2026-0413",
+    "customer_id": "C-1004",
+    "amount": 249.0,
+    "currency": "EUR",
+    "status": "overdue",
+    "issued": "2026-10-01"
+  },
+  {
+    "invoice_id": "INV-2026-0414",
+    "customer_id": "C-1005",
+    "amount": 49.0,
+    "currency": "GBP",
+    "status": "paid",
+    "issued": "2026-11-01"
+  },
+  {
+    "invoice_id": "INV-2026-0415",
+    "customer_id": "C-1006",
+    "amount": 1290.0,
+    "currency": "EUR",
+    "status": "open",
+    "issued": "2026-11-15"
+  }
+]
