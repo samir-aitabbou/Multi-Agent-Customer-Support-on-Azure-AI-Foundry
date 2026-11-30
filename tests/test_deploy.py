@@ -124,6 +124,7 @@ def test_render_workflow_keeps_source_layout():
     text = deploy.WORKFLOW_FILE.read_text()
     out = deploy.render_workflow(text, "my-wf")
     assert "\nname: my-wf\n" in out
-    assert not any(ln.lstrip().startswith("#") for ln in out.splitlines())
+    comments = [ln for ln in out.splitlines() if ln.lstrip().startswith("#")]
+    assert comments and all(c.startswith(("# STICKY_NOTE", "# Sticky Notes")) for c in comments)
     assert "    - kind: SetVariable" in out  # indented lists kept (as in portal-exported YAML)
     assert yaml.safe_load(out)["trigger"]["kind"] == "OnConversationStart"

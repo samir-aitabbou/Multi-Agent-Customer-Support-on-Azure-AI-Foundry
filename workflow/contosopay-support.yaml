@@ -150,3 +150,9 @@ trigger:
 id: ""
 name: contosopay-support-triage
 description: ContosoPay multi-agent support triage (triage → billing/tech/faq → QA → reply)
+
+# Sticky Notes
+# STICKY_NOTE: {"id":"sticky_1796050785671_v4dk8vo0e","text":"Entrée : API FastAPI /v1/tickets (masquage PII, détection de doublons, clé API) → ce workflow","width":203,"height":129,"x":-20,"y":106}
+# STICKY_NOTE: {"id":"sticky_1796050865952_xzng7e962","text":"Outil OpenAPI → App Service /billing (connexion contosopay-billing-api). Remboursement = demande seulement, validation humaine via /v1/approvals","width":292,"height":75,"x":2225.4451038716716,"y":106.37976146265463}
+# STICKY_NOTE: {"id":"sticky_1796050885087_9hb7fb8c7","text":"Outil MCP → App Service /mcp (incidents) + file search (knowledge/)","width":292,"height":75,"x":2226.397950199559,"y":256.37167463459383}
+# STICKY_NOTE: {"id":"sticky_1796050906756_470fv3oix","text":"Maker-checker. Qualité mesurée par make eval / eval-full (juge LLM). Rapport hebdo : Concurrent orchestration + A2A (port 10020)","width":382,"height":104,"x":2223.843232576454,"y":528.464486413894}

@@ -236,11 +236,17 @@ def validate_workflow(text: str, agent_names: set[str]) -> dict:
     return doc
 
 
+def _is_dev_comment(line: str) -> bool:
+    stripped = line.lstrip()
+    return stripped.startswith("#") and not stripped.startswith(("# STICKY_NOTE", "# Sticky Notes"))
+
+
 def render_workflow(text: str, name: str) -> str:
     """YAML sent to Foundry: the source file as written (NOT re-dumped by PyYAML — the service rejects
     PyYAML's indentless lists / quoting with "Invalid workflow definition"), without comment lines,
-    with the root `name:` set to the deployed workflow name."""
-    lines = [ln for ln in text.splitlines() if not ln.lstrip().startswith("#")]
+    with the root `name:` set to the deployed workflow name. Canvas notes (`# STICKY_NOTE: {...}` lines,
+    stored as comments by the portal) are kept so a redeploy never erases them."""
+    lines = [ln for ln in text.splitlines() if not _is_dev_comment(ln)]
     out = "\n".join(lines).strip() + "\n"
     out, n = re.subn(r"(?m)^name:.*$", f"name: {name}", out)
     if n != 1:
