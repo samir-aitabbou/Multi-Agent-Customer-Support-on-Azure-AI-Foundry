@@ -118,3 +118,12 @@ def test_deploy_agents_and_workflow_write_state(settings, tmp_path, monkeypatch)
     assert name == "contosopay-support-triage" and isinstance(definition, m.WorkflowAgentDefinition)
     assert yaml.safe_load(definition.workflow)["kind"] == "workflow"
     assert saved["workflow"]["name"] == "contosopay-support-triage"
+
+
+def test_render_workflow_keeps_source_layout():
+    text = deploy.WORKFLOW_FILE.read_text()
+    out = deploy.render_workflow(text, "my-wf")
+    assert "\nname: my-wf\n" in out
+    assert not any(ln.lstrip().startswith("#") for ln in out.splitlines())
+    assert "    - kind: SetVariable" in out  # indented lists kept (as in portal-exported YAML)
+    assert yaml.safe_load(out)["trigger"]["kind"] == "OnConversationStart"

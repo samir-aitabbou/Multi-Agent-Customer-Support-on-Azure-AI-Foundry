@@ -236,16 +236,28 @@ def validate_workflow(text: str, agent_names: set[str]) -> dict:
     return doc
 
 
+def render_workflow(text: str, name: str) -> str:
+    """YAML sent to Foundry: the source file as written (NOT re-dumped by PyYAML — the service rejects
+    PyYAML's indentless lists / quoting with "Invalid workflow definition"), without comment lines,
+    with the root `name:` set to the deployed workflow name."""
+    lines = [ln for ln in text.splitlines() if not ln.lstrip().startswith("#")]
+    out = "\n".join(lines).strip() + "\n"
+    out, n = re.subn(r"(?m)^name:.*$", f"name: {name}", out)
+    if n != 1:
+        raise ValueError("workflow YAML must have exactly one root `name:` line")
+    yaml.safe_load(out)  # still valid YAML
+    return out
+
+
 def deploy_workflow(project, settings: Settings) -> str:
     from azure.ai.projects import models as m
 
     text = WORKFLOW_FILE.read_text(encoding="utf-8")
     names = {s.name for s in load_agent_specs(settings)}
-    doc = validate_workflow(text, names)
-    doc["name"] = settings.workflow_name
+    validate_workflow(text, names)
     workflow = project.agents.create_version(
         agent_name=settings.workflow_name,
-        definition=m.WorkflowAgentDefinition(workflow=yaml.safe_dump(doc, sort_keys=False, allow_unicode=True)),
+        definition=m.WorkflowAgentDefinition(workflow=render_workflow(text, settings.workflow_name)),
         description="ContosoPay support triage workflow (deployed from workflow/contosopay-support.yaml)",
     )
     state = load_state()

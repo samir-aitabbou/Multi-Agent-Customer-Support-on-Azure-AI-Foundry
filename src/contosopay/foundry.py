@@ -30,7 +30,9 @@ def project_client(settings: Settings | None = None):
 
     s = settings or get_settings()
     s.require("foundry_project_endpoint")
-    return AIProjectClient(endpoint=s.foundry_project_endpoint, credential=credential(s))
+    # allow_preview=True: Foundry workflows (WorkflowAgentDefinition) are a preview feature; without it the
+    # service answers "Invalid workflow definition" (header Foundry-Features not sent).
+    return AIProjectClient(endpoint=s.foundry_project_endpoint, credential=credential(s), allow_preview=True)
 
 
 def is_rate_limited(exc: BaseException) -> bool:

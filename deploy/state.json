@@ -1,1 +1,19 @@
-{}
+{
+  "agents": {
+    "cp-billing-agent": "1",
+    "cp-faq-agent": "1",
+    "cp-qa-agent": "1",
+    "cp-tech-agent": "1",
+    "cp-triage-agent": "1"
+  },
+  "knowledge_files": [
+    "api-guide.md",
+    "billing-policy.md",
+    "faq.md"
+  ],
+  "vector_store_id": "vs_DfhpkFxj6JUrXnnev1A2CGYQ",
+  "workflow": {
+    "name": "contosopay-support-triage",
+    "version": "1"
+  }
+}
