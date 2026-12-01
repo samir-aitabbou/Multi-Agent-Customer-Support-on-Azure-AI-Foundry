@@ -1,4 +1,8 @@
-# ContosoPay Support Platform
+# Multi-Agent Customer Support on Azure AI Foundry
+
+**Microsoft Foundry · Foundry Agent Service · Azure OpenAI · Azure App Service · Azure AI Speech · Entra ID · MCP · OpenAPI · Agent Framework · A2A**
+
+*ContosoPay Support Platform — a fictional B2B payments company used as the business case.*
 
 Multi-agent customer support built on **Microsoft Foundry**. Every ticket is triaged, routed to a specialised
 agent grounded on documentation and live business tools, checked by a QA agent, and any refund goes through
