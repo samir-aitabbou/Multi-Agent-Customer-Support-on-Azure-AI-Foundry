@@ -17,7 +17,7 @@ structured outputs, grounding and an automated evaluation loop.
 <p align="center">
   <sub>The deployed workflow in the Microsoft Foundry visualizer: triage, security and confidence checks, routing to the
   billing, technical and FAQ agents, then QA review. Canvas notes link each agent to its tools.
-  <a href="docs/media/workflow-visualizer.mp4">Watch the narrated demo (MP4, French voice-over)</a>.</sub>
+  <a href="docs/media/workflow-visualizer.mp4">Watch the narrated demo (MP4, French voice-over, English subtitles)</a>.</sub>
 </p>
 
 ## Azure services and techniques
