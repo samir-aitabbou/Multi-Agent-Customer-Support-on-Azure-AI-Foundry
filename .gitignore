@@ -26,3 +26,4 @@ evaluation/runs/*.tmp
 .vscode/
 .idea/
 .DS_Store
+docs/media/narration/

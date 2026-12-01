@@ -1,0 +1,198 @@
+{
+  "language": "fr-FR",
+  "voices": [
+    "fr-FR-RemyMultilingualNeural",
+    "fr-FR-HenriNeural"
+  ],
+  "rate": "0%",
+  "note": "start = moment (seconds, source recording) when the cursor reaches the element the sentence talks about; end = last moment the cursor is still on it (the video is frozen there until the sentence ends).",
+  "cuts": [
+    [
+      5.8,
+      11.0
+    ],
+    [
+      28.8,
+      32.8
+    ],
+    [
+      35.5,
+      39.8
+    ],
+    [
+      59.2,
+      61.5
+    ],
+    [
+      69.8,
+      73.6
+    ],
+    [
+      80.5,
+      83.0
+    ]
+  ],
+  "segments": [
+    {
+      "id": "p01",
+      "start": 0.3,
+      "end": 5.8,
+      "chapter": "ContosoPay Support Platform",
+      "text": "Voici le workflow ContosoPay sur Microsoft Foundry : cinq agents d'IA qui traitent chaque ticket de support."
+    },
+    {
+      "id": "p02",
+      "start": 13.2,
+      "end": 16.5,
+      "chapter": "1 · Entrée et triage",
+      "text": "Tout commence ici : le ticket arrive par notre API, qui masque les données personnelles."
+    },
+    {
+      "id": "p03",
+      "start": 17.6,
+      "end": 18.8,
+      "chapter": "1 · Entrée et triage",
+      "text": "Ce nœud For each traite les tickets un par un."
+    },
+    {
+      "id": "p04",
+      "start": 21.0,
+      "end": 22.6,
+      "chapter": "1 · Entrée et triage",
+      "text": "Voici le premier agent : le triage. Il renvoie un JSON strict : catégorie, confiance, langue et risque d'injection."
+    },
+    {
+      "id": "p05",
+      "start": 23.0,
+      "end": 23.4,
+      "chapter": "2 · Sécurité et confiance",
+      "text": "Ensuite, le workflow décide de façon déterministe."
+    },
+    {
+      "id": "p06",
+      "start": 26.0,
+      "end": 26.9,
+      "chapter": "2 · Sécurité et confiance",
+      "text": "Premier contrôle : une injection de prompt est-elle suspectée ?"
+    },
+    {
+      "id": "p07",
+      "start": 27.0,
+      "end": 28.4,
+      "chapter": "2 · Sécurité et confiance",
+      "text": "Si oui : escalade sécurité et revue humaine, sans réponse automatique."
+    },
+    {
+      "id": "p08",
+      "start": 33.0,
+      "end": 33.9,
+      "chapter": "2 · Sécurité et confiance",
+      "text": "Deuxième contrôle : la confiance est-elle sous zéro virgule six ?"
+    },
+    {
+      "id": "p09",
+      "start": 34.3,
+      "end": 35.2,
+      "chapter": "2 · Sécurité et confiance",
+      "text": "Si oui, on demande des précisions au client."
+    },
+    {
+      "id": "p10",
+      "start": 40.0,
+      "end": 42.8,
+      "chapter": "3 · Routage vers les agents",
+      "text": "Sinon, place au routage."
+    },
+    {
+      "id": "p11",
+      "start": 43.0,
+      "end": 46.8,
+      "chapter": "3 · Routage vers les agents",
+      "text": "Selon sa catégorie, le ticket va vers l'agent facturation, technique ou FAQ."
+    },
+    {
+      "id": "p12",
+      "start": 47.0,
+      "end": 50.8,
+      "chapter": "3 · Routage vers les agents",
+      "text": "L'agent facturation vérifie les faits via un outil OpenAPI, hébergé sur Azure App Service."
+    },
+    {
+      "id": "p13",
+      "start": 52.3,
+      "end": 52.9,
+      "chapter": "4 · Facturation : validation humaine",
+      "text": "Sa réponse devient un brouillon."
+    },
+    {
+      "id": "p14",
+      "start": 53.0,
+      "end": 55.3,
+      "chapter": "4 · Facturation : validation humaine",
+      "text": "Ce test regarde si un remboursement est demandé."
+    },
+    {
+      "id": "p15",
+      "start": 55.5,
+      "end": 55.9,
+      "chapter": "4 · Facturation : validation humaine",
+      "text": "Si oui, validation humaine obligatoire : aucun agent ne peut l'approuver."
+    },
+    {
+      "id": "p16",
+      "start": 57.0,
+      "end": 57.4,
+      "chapter": "4 · Facturation : validation humaine",
+      "text": "Ici, les litiges et les débits non confirmés sont escaladés."
+    },
+    {
+      "id": "p17",
+      "start": 62.0,
+      "end": 64.3,
+      "chapter": "5 · Branches technique et FAQ",
+      "text": "Côté technique, l'agent consulte les incidents en direct, via un serveur MCP."
+    },
+    {
+      "id": "p18",
+      "start": 67.8,
+      "end": 69.6,
+      "chapter": "5 · Branches technique et FAQ",
+      "text": "L'agent FAQ, lui, répond uniquement depuis la base de connaissances."
+    },
+    {
+      "id": "p19",
+      "start": 74.0,
+      "end": 74.7,
+      "chapter": "6 · Contrôle qualité",
+      "text": "Toutes les branches arrivent ici : l'agent qualité relit chaque brouillon."
+    },
+    {
+      "id": "p20",
+      "start": 75.4,
+      "end": 76.6,
+      "chapter": "6 · Contrôle qualité",
+      "text": "Ce test lit sa décision."
+    },
+    {
+      "id": "p21",
+      "start": 78.3,
+      "end": 78.6,
+      "chapter": "6 · Contrôle qualité",
+      "text": "Approuvé : la réponse part au client."
+    },
+    {
+      "id": "p22",
+      "start": 79.2,
+      "end": 79.6,
+      "chapter": "6 · Contrôle qualité",
+      "text": "Sinon : revue humaine."
+    },
+    {
+      "id": "p23",
+      "start": 83.0,
+      "end": 83.0,
+      "chapter": "Résultats",
+      "text": "Sur trente tickets de test, en quatre langues : cent pour cent de triage correct, et tous les cas sensibles vus par un humain. Tout le code est sur GitHub."
+    }
+  ]
+}
