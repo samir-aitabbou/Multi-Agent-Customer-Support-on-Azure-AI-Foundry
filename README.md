@@ -1,6 +1,8 @@
 # Multi-Agent Customer Support on Azure AI Foundry
 
-**Microsoft Foundry · Foundry Agent Service · Azure OpenAI · Azure App Service · Azure AI Speech · Entra ID · MCP · OpenAPI · Agent Framework · A2A**
+[![CI](https://github.com/samir-aitabbou/Multi-Agent-Customer-Support-on-Azure-AI-Foundry/actions/workflows/ci.yml/badge.svg)](https://github.com/samir-aitabbou/Multi-Agent-Customer-Support-on-Azure-AI-Foundry/actions/workflows/ci.yml) ![python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white) ![tests](https://img.shields.io/badge/tests-53%20passing-success) ![lint](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black) ![triage](https://img.shields.io/badge/triage%20accuracy-100%25-success) ![escalation](https://img.shields.io/badge/sensitive%20cases%20to%20human-100%25-success)
+
+![Microsoft Foundry](https://img.shields.io/badge/platform-Microsoft%20Foundry-0078D4) ![Foundry Agent Service](https://img.shields.io/badge/agents-Foundry%20Agent%20Service-0063B1) ![Azure OpenAI](https://img.shields.io/badge/models-Azure%20OpenAI-10A37F) ![Azure App Service](https://img.shields.io/badge/hosting-Azure%20App%20Service-0089D6) ![Azure AI Speech](https://img.shields.io/badge/voice-Azure%20AI%20Speech-5C2D91) ![Microsoft Entra ID](https://img.shields.io/badge/identity-Microsoft%20Entra%20ID-0078D4) ![MCP](https://img.shields.io/badge/tools-MCP-1F2937) ![OpenAPI](https://img.shields.io/badge/tools-OpenAPI-6BA539) ![Agent Framework](https://img.shields.io/badge/orchestration-Agent%20Framework-512BD4) ![A2A](https://img.shields.io/badge/protocol-A2A-E8590C)
 
 *ContosoPay Support Platform — a fictional B2B payments company used as the business case.*
 
